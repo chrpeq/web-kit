@@ -1,0 +1,102 @@
+{
+  "themes": [
+    {
+      "name": "slate-emerald",
+      "hue_neutral": 257, "hue_cta": 259, "hue_accent": 158,
+      "character": "Cool slate ground, blue primary, emerald secondary",
+      "use_for": "Operational software — dense registers, data grids, long working sessions. The default; choose this when unsure."
+    },
+    {
+      "name": "navy-violet",
+      "hue_neutral": 265, "hue_cta": 259, "hue_accent": 293,
+      "character": "Deep navy ground, blue primary, violet secondary",
+      "use_for": "Professional-services and authority-facing sites needing more palette range than a single accent."
+    },
+    {
+      "name": "steel-cyan",
+      "hue_neutral": 250, "hue_cta": 255, "hue_accent": 215,
+      "character": "Near-black steel, blue primary, cold cyan secondary",
+      "use_for": "Technical tools, calculators, instruments where the interface should recede behind the work."
+    },
+    {
+      "name": "stone-green",
+      "hue_neutral": 75, "hue_cta": 259, "hue_accent": 150,
+      "character": "Warm stone ground, blue primary, green secondary",
+      "use_for": "Marketing and product sites, landing pages — persuasive rather than operational."
+    },
+    {
+      "name": "graphite-amber",
+      "hue_neutral": 285, "hue_cta": 250, "hue_accent": 70,
+      "character": "Neutral graphite, blue primary, amber secondary",
+      "use_for": "Dashboards and monitoring where warning and attention states carry most of the meaning."
+    },
+    {
+      "name": "ink-rose",
+      "hue_neutral": 300, "hue_cta": 340, "hue_accent": 20,
+      "character": "Cool ink ground, rose primary, warm coral secondary",
+      "use_for": "Consumer-facing and editorial surfaces that should not read as enterprise software."
+    },
+    {
+      "name": "olive-teal",
+      "hue_neutral": 120, "hue_cta": 190, "hue_accent": 150,
+      "character": "Muted olive ground, teal primary, green secondary",
+      "use_for": "Content, documentation and reading-heavy surfaces where blue feels too clinical."
+    },
+    {
+      "name": "charcoal-blue",
+      "hue_neutral": 240, "hue_cta": 245, "hue_accent": 245,
+      "character": "Pure charcoal, single blue used for both primary and secondary",
+      "use_for": "Minimal and monochrome interfaces — one accent, maximum restraint."
+    },
+    {
+      "name": "night-sky",
+      "hue_neutral": 262, "hue_cta": 260, "hue_accent": 158,
+      "neutral_chroma": {"800": 0.037, "900": 0.040, "950": 0.036},
+      "neutral_lightness": {"950": 0.14},
+      "character": "Deep navy ground — visibly blue, not grey — blue primary, emerald secondary",
+      "use_for": "Operational dark work with a navy identity rather than neutral slate."
+    },
+    {
+      "name": "midnight",
+      "hue_neutral": 260, "hue_cta": 260, "hue_accent": 260,
+      "neutral_chroma": {"50": 0.0, "100": 0.0, "200": 0.0, "300": 0.0, "400": 0.0, "500": 0.0,
+                         "600": 0.0, "700": 0.0, "800": 0.0, "900": 0.0, "950": 0.0},
+      "neutral_lightness": {"800": 0.22, "900": 0.17, "950": 0.10},
+      "character": "Achromatic near-black ground, single blue accent, maximum contrast",
+      "use_for": "True-black surfaces for OLED displays and a maximum-contrast preference."
+    },
+    {
+      "name": "ocean",
+      "hue_neutral": 228, "hue_cta": 219, "hue_accent": 170,
+      "neutral_chroma": {"800": 0.040, "900": 0.035, "950": 0.020},
+      "character": "Teal-blue ground, cyan primary, teal-green secondary",
+      "use_for": "A rich aquatic dark identity with vivid accents."
+    },
+    {
+      "name": "forest",
+      "hue_neutral": 158, "hue_cta": 150, "hue_accent": 130,
+      "neutral_chroma": {"800": 0.045, "900": 0.049, "950": 0.017},
+      "character": "Dark green ground, green primary, moss secondary — calm and earthy",
+      "use_for": "Focused, nature-toned working surfaces. The cta hue equals the success intent hue by design — the green primary is the identity."
+    },
+    {
+      "name": "warm-paper",
+      "hue_neutral": 85, "hue_cta": 263, "hue_accent": 70,
+      "neutral_chroma": {"50": 0.006, "100": 0.010, "200": 0.013, "300": 0.015},
+      "character": "Warm cream ground and warm borders, blue primary, amber secondary",
+      "use_for": "Reading-friendly warm identity; its warm neutrals carry into the dark mode."
+    },
+    {
+      "name": "sky-blue",
+      "hue_neutral": 248, "hue_cta": 256, "hue_accent": 215,
+      "character": "Cool white ground, vivid blue primary, cyan secondary",
+      "use_for": "A professional and airy identity with a vivid blue primary."
+    },
+    {
+      "name": "navy-gold",
+      "hue_neutral": 262, "hue_cta": 262, "hue_accent": 88,
+      "character": "Deep navy ground, blue primary, gold secondary",
+      "use_for": "Professional-services sites that want a warm metallic accent against a navy ground."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "web-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OKLCH design-token kit: colour-only themes generated from three hues, enforced by an allow-list gate and a token-level WCAG contrast gate.",
+  "license": "(MIT AND CC-BY-4.0)",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "bash check.sh",
+    "test": "bash test/run.sh",
+    "generate": "python3 tools/generate-theme.py"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
