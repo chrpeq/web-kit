@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Tailwind route fixture for test/tailwind-check.sh. It is built against
+     kit/tailwind.css and rendered; the script reports what the cascade produced. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Tailwind route fixture</title>
+<link rel="stylesheet" href="out.css">
+</head>
+<body>
+<button id="fill" class="bg-cta text-cta-on" type="button">Utility fill on a bare button</button>
+<button id="pad" class="btn btn--outline p-6" type="button">Utility padding over a component</button>
+<div id="mode" class="bg-surface dark:bg-cta">Dark variant</div>
+<p id="muted" class="text-text-muted border border-border">Muted text</p>
+<pre id="__probe"></pre>
+<script>
+(() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', {willReadFrequently: true});
+  const px = c => { cx.clearRect(0,0,1,1); cx.fillStyle = c; cx.fillRect(0,0,1,1); return [...cx.getImageData(0,0,1,1).data]; };
+  const cs = id => getComputedStyle(document.getElementById(id));
+  const root = document.documentElement;
+  const r = {
+    fillBg: px(cs('fill').backgroundColor), fillBgRaw: cs('fill').backgroundColor,
+    padInline: cs('pad').paddingInlineStart, padBlock: cs('pad').paddingBlockStart,
+    remPx: getComputedStyle(root).fontSize,
+    modeDark: px(cs('mode').backgroundColor),
+    muted: px(cs('muted').color),
+  };
+  root.removeAttribute('data-theme'); r.modeNoAttr = px(cs('mode').backgroundColor);
+  root.setAttribute('data-theme', 'light'); r.modeLight = px(cs('mode').backgroundColor);
+  root.setAttribute('data-theme', 'dark');
+  document.getElementById('__probe').textContent = JSON.stringify(r);
+})();
+</script>
+</body>
+</html>
