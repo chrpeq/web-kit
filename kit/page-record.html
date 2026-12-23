@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Web kit page skeleton: page-record.html
+     Copy-start. Swap theme-slate-emerald.css for any other theme-*.css; nothing else
+     changes. Look: docs/web-style.md   Dark-first rule: docs/dark-theme.md
+
+     Content is deliberately DOMAIN-NEUTRAL. It shows the shape of the page, not
+     a business. Replace every label with your own; nothing here implies a vertical.
+
+     The markup is structure only. Interaction (sorting, filtering, validation
+     timing, focus handling) is not part of this kit; comments mark where it goes. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Person — Member</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme-slate-emerald.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="page">
+  <nav class="row" aria-label="Breadcrumb">
+    <a href="#" class="t4">Member</a>
+    <span class="t4" aria-hidden="true">/</span>
+    <span class="t4">Example Person</span>
+  </nav>
+
+  <header class="page__header">
+    <div class="row">
+      <h1>Example Person</h1>
+      <span class="badge badge--success">Active</span>
+      <span class="spacer"></span>
+      <button class="btn btn--outline" type="button">Edit</button>
+      <button class="btn btn--cta" type="button">Log activity</button>
+    </div>
+    <p class="t4">Operations lead</p>
+  </header>
+
+  <div class="split">
+    <div class="stack">
+      <section class="card">
+        <h2 class="t1">Overview</h2>
+        <div class="panel stack">
+          <p class="t3">Primary contact for day-to-day operations. Prefers email for anything
+          that needs a record, and phone for anything time-sensitive.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="t1">Recent activity</h2>
+        <table class="table">
+          <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><td>12 Aug 2026</td><td>Call</td><td>Confirmed the schedule change</td></tr>
+            <tr><td>4 Aug 2026</td><td>Email</td><td>Sent the revised summary</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <aside class="stack" aria-label="Details">
+      <section class="panel stack">
+        <h2 class="t2">Contact</h2>
+        <div><span class="t4">Phone</span><br><a href="tel:+15550100">+1 555 0100</a></div>
+        <div><span class="t4">Mobile</span><br><a href="tel:+15550111">+1 555 0111</a></div>
+        <div><span class="t4">Email</span><br><a href="mailto:person@example.com">person@example.com</a></div>
+      </section>
+      <section class="panel stack">
+        <h2 class="t2">Record</h2>
+        <div><span class="t4">Created</span><br><span class="t3">14 Feb 2026</span></div>
+        <div><span class="t4">Owner</span><br><span class="t3">Example Owner</span></div>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

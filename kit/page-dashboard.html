@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Web kit page skeleton: page-dashboard.html
+     Copy-start. Swap theme-slate-emerald.css for any other theme-*.css; nothing else
+     changes. Look: docs/web-style.md   Dark-first rule: docs/dark-theme.md
+
+     Content is deliberately DOMAIN-NEUTRAL. It shows the shape of the page, not
+     a business. Replace every label with your own; nothing here implies a vertical.
+
+     The markup is structure only. Interaction (sorting, filtering, validation
+     timing, focus handling) is not part of this kit; comments mark where it goes. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme-slate-emerald.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="page">
+  <header class="page__header">
+    <h1>Dashboard</h1>
+    <p class="t4">Current state at a glance.</p>
+  </header>
+
+  <div class="strip strip--warning" role="status">
+    <span>3 items are overdue for response.</span>
+    <span class="spacer"></span>
+    <button class="btn btn--ghost" type="button">Review</button>
+  </div>
+
+  <section class="grid-auto" aria-label="Key figures">
+    <div class="stat"><span class="stat__label">Open</span><span class="stat__value">14</span></div>
+    <div class="stat"><span class="stat__label">In progress</span><span class="stat__value">62</span></div>
+    <div class="stat"><span class="stat__label">Blocked</span><span class="stat__value">3</span></div>
+    <div class="stat"><span class="stat__label">Complete</span><span class="stat__value">78%</span></div>
+    <div class="stat"><span class="stat__label">Budget used</span><span class="stat__value">61%</span></div>
+    <div class="stat"><span class="stat__label">Days remaining</span><span class="stat__value">94</span></div>
+  </section>
+
+  <div class="split">
+    <section class="card stack">
+      <h2 class="t1">Needs attention</h2>
+      <table class="table">
+        <thead><tr><th scope="col">Ref</th><th scope="col">Issue</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#">REF-041</a></td><td>Awaiting approval for over two weeks</td><td><span class="badge badge--danger">Blocked</span></td></tr>
+          <tr><td><a href="#">REF-039</a></td><td>Missing supporting document</td><td><span class="badge badge--warning">In progress</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <aside class="panel stack" aria-label="Quick action">
+      <h2 class="t2">Quick action</h2>
+      <button class="btn btn--cta" type="button">New item</button>
+      <button class="btn btn--outline" type="button">Import</button>
+      <button class="btn btn--outline" type="button">Open register</button>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Web kit page skeleton: page-setting.html
+     Copy-start. Swap theme-slate-emerald.css for any other theme-*.css; nothing else
+     changes. Look: docs/web-style.md   Dark-first rule: docs/dark-theme.md
+
+     Content is deliberately DOMAIN-NEUTRAL. It shows the shape of the page, not
+     a business. Replace every label with your own; nothing here implies a vertical.
+
+     The markup is structure only. Interaction (sorting, filtering, validation
+     timing, focus handling) is not part of this kit; comments mark where it goes. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organisation setting</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme-slate-emerald.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="page">
+  <header class="page__header">
+    <h1>Organisation setting</h1>
+    <p class="t4">Applies to everyone in this organisation.</p>
+  </header>
+
+  <form class="stack prose" novalidate>
+    <section class="card stack">
+      <h2 class="t1">Identity</h2>
+      <div>
+        <label class="label" for="org-name">Organisation name</label>
+        <input class="field" id="org-name" name="org-name" value="Example Ltd" required>
+      </div>
+      <div>
+        <label class="label" for="org-reg">Registration number</label>
+        <input class="field" id="org-reg" name="org-reg" inputmode="numeric" aria-invalid="true" aria-describedby="reg-err">
+        <!-- Error is adjacent AND programmatically associated -->
+        <p class="error" id="reg-err">Enter an 11-digit registration number. This one has 10 digits.</p>
+      </div>
+      <div>
+        <label class="label" for="org-contact">Primary contact email</label>
+        <input class="field" id="org-contact" name="org-contact" type="email" aria-describedby="contact-hint">
+        <p class="hint" id="contact-hint">Used for billing and system notices.</p>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2 class="t1">Default</h2>
+      <div>
+        <label class="label" for="org-tz">Time zone</label>
+        <select class="field" id="org-tz" name="org-tz">
+          <option>UTC</option>
+          <option>Europe/London</option>
+          <option>America/New_York</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="row">
+      <!-- Submit is never disabled merely because the form is invalid -->
+      <button class="btn btn--cta" type="submit">Save change</button>
+      <button class="btn btn--ghost" type="button">Cancel</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

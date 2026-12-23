@@ -1,0 +1,114 @@
+/* ---------------------------------------------------------------------------
+   Web kit — Tailwind v4 entry point
+   Standard: docs/web-style.md, "Tailwind v4 binding"
+
+   This is the entry a Tailwind v4 application imports. It does four things the
+   plain-CSS pairing cannot:
+
+     1. orders the kit's cascade layers around Tailwind's own
+     2. pulls in Tailwind itself
+     3. binds the `dark:` variant to the same two-state model as the tokens
+     4. exposes the semantic tokens to Tailwind's utility namespace, so
+        `bg-surface`, `text-text-muted`, `border-border`, `bg-cta` and the rest
+        generate
+
+   The theme file stays plain CSS on `:root`, which is what lets the page
+   skeletons render standalone with no build step. `@theme inline` here bridges
+   those same custom properties into the utility namespace without redefining
+   them — one declaration, two consumers.
+
+   Swap the theme import; change nothing else.
+--------------------------------------------------------------------------- */
+
+/* Layer order, declared before anything else so that neither stylesheet can
+   reorder it. Without this line Tailwind declares `theme, base, components,
+   utilities` first and the kit's own layers are appended after them — so the
+   kit reset (`button { background-color: transparent }`) and component rules
+   outrank every Tailwind utility, and `<button class="bg-cta">` paints nothing.
+   Here the kit reset sits below Tailwind's preflight, the kit components sit
+   below Tailwind's, and utilities stay the last word before `override`. */
+@layer theme, reset, base, token, layout, component, components, utility, utilities, override;
+
+@import "tailwindcss";
+@import "./theme-slate-emerald.css";   /* swap this line for any other theme-*.css */
+@import "./base.css";
+
+/* Dark is the default on every root; light exists only under an explicit
+   data-theme="light". The variant must match that exactly, or tokens and
+   utilities disagree on a root with no attribute. The OS preference is never
+   consulted — see docs/dark-theme.md. */
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
+
+/* `inline` makes utilities reference the :root custom property directly rather
+   than Tailwind re-declaring it, so there is exactly one definition per token
+   and the theme file remains the single source. */
+@theme inline {
+  /* Surface */
+  --color-bg:              var(--color-bg);
+  --color-surface:         var(--color-surface);
+  --color-surface-raised:  var(--color-surface-raised);
+  --color-surface-sunken:  var(--color-surface-sunken);
+  --color-surface-overlay: var(--color-surface-overlay);
+
+  /* Text */
+  --color-text:         var(--color-text);
+  --color-text-strong:  var(--color-text-strong);
+  --color-text-muted:   var(--color-text-muted);
+
+  /* Line */
+  --color-border:        var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-ring:          var(--color-ring);
+
+  /* Intent */
+  --color-cta:            var(--color-cta);
+  --color-cta-hover:      var(--color-cta-hover);
+  --color-cta-subtle:     var(--color-cta-subtle);
+  --color-cta-on:         var(--color-cta-on);
+  --color-cta-text:       var(--color-cta-text);
+  --color-accent:         var(--color-accent);
+  --color-accent-subtle:  var(--color-accent-subtle);
+  --color-accent-on:      var(--color-accent-on);
+  --color-accent-text:    var(--color-accent-text);
+  --color-success:        var(--color-success);
+  --color-success-subtle: var(--color-success-subtle);
+  --color-success-on:     var(--color-success-on);
+  --color-success-text:   var(--color-success-text);
+  --color-warning:        var(--color-warning);
+  --color-warning-subtle: var(--color-warning-subtle);
+  --color-warning-on:     var(--color-warning-on);
+  --color-warning-text:   var(--color-warning-text);
+  --color-danger:         var(--color-danger);
+  --color-danger-subtle:  var(--color-danger-subtle);
+  --color-danger-on:      var(--color-danger-on);
+  --color-danger-text:    var(--color-danger-text);
+  --color-info:           var(--color-info);
+  --color-info-subtle:    var(--color-info-subtle);
+  --color-info-on:        var(--color-info-on);
+  --color-info-text:      var(--color-info-text);
+
+  /* Space — the kit steps take over Tailwind's utilities at the same numbers
+     (`p-4` is --space-4). Tailwind's other numeric steps (`p-7`) still generate
+     from its own --spacing base; keep to the kit steps. */
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+
+  /* Type */
+  --text-2xs:  var(--text-2xs);
+  --text-xs:   var(--text-xs);
+  --text-sm:   var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg:   var(--text-lg);
+  --text-xl:   var(--text-xl);
+  --text-2xl:  var(--text-2xl);
+
+  /* Shape */
+  --radius-sm:   var(--radius-sm);
+  --radius-lg:   var(--radius-lg);
+  --radius-full: var(--radius-full);
+}

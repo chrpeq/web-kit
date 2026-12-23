@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Web kit page skeleton: page-register.html
+     Copy-start. Swap theme-slate-emerald.css for any other theme-*.css; nothing else
+     changes. Look: docs/web-style.md   Dark-first rule: docs/dark-theme.md
+
+     Content is deliberately DOMAIN-NEUTRAL. It shows the shape of the page, not
+     a business. Replace every label with your own; nothing here implies a vertical.
+
+     The markup is structure only. Interaction (sorting, filtering, validation
+     timing, focus handling) is not part of this kit; comments mark where it goes. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member register</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme-slate-emerald.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main id="main" class="page">
+  <header class="page__header">
+    <h1>Member</h1>
+    <p class="t4">Everyone with access to this workspace.</p>
+  </header>
+
+  <!-- Stat row: responds to its container, not the viewport -->
+  <section class="grid-auto" aria-label="Summary">
+    <div class="stat"><span class="stat__label">Total</span><span class="stat__value">248</span></div>
+    <div class="stat"><span class="stat__label">Active</span><span class="stat__value">187</span></div>
+    <div class="stat"><span class="stat__label">Invited</span><span class="stat__value">49</span></div>
+    <div class="stat"><span class="stat__label">Added this month</span><span class="stat__value">12</span></div>
+  </section>
+
+  <!-- Toolbar: search, filters, actions — in that order -->
+  <section class="toolbar" aria-label="Register controls">
+    <div class="toolbar__search">
+      <label class="visually-hidden" for="q">Search name, team, or email</label>
+      <input class="field" id="q" type="search" placeholder="Search name, team, email...">
+    </div>
+    <div class="toolbar__filters">
+      <!-- INERT SCAFFOLD: a working categorical filter needs a searchable
+           multi-select checklist, per-option counts and a clear action.
+           Exclusive view pills are not a substitute. -->
+      <button class="btn btn--outline" type="button">Filter status</button>
+    </div>
+    <div class="toolbar__actions">
+      <button class="btn btn--outline" type="button">Column</button>
+      <button class="btn btn--outline" type="button">Export</button>
+      <button class="btn btn--cta" type="button">Invite member</button>
+    </div>
+  </section>
+
+  <div class="table-wrap" role="region" tabindex="0" aria-label="Member table; scroll for more rows and columns">
+    <table class="table">
+      <thead>
+        <tr>
+          <!-- Add separate header filter triggers and active-state indicators for
+               filterable columns, and wire every control before use.
+               This static skeleton is not a functioning reference.
+               aria-sort belongs on the columnheader, not the button. Update it as the
+               tri-state cycle advances: none -> ascending -> descending -> none. -->
+          <th scope="col" aria-sort="none"><button class="btn btn--ghost" type="button">Name <span aria-hidden="true">⇅</span></button></th>
+          <th scope="col" aria-sort="none"><button class="btn btn--ghost" type="button">Team <span aria-hidden="true">⇅</span></button></th>
+          <th scope="col">Phone</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="num" aria-sort="none"><button class="btn btn--ghost" type="button">Last active <span aria-hidden="true">⇅</span></button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Row container is NOT interactive: contact links must not nest -->
+        <tr>
+          <td><a href="#">Example Person One</a></td>
+          <td>Operations</td>
+          <td><a href="tel:+15550100">+1 555 0100</a></td>
+          <td><span class="badge badge--success">Active</span></td>
+          <td class="num">12 Aug 2026</td>
+        </tr>
+        <tr>
+          <td><a href="#">Example Person Two</a></td>
+          <td>Finance</td>
+          <td><a href="tel:+15550123">+1 555 0123</a></td>
+          <td><span class="badge badge--neutral">Dormant</span></td>
+          <td class="num">3 Jul 2026</td>
+        </tr>
+        <tr>
+          <td><a href="#">Example Person Three</a></td>
+          <td>Support</td>
+          <td><a href="tel:+15550142">+1 555 0142</a></td>
+          <td><span class="badge badge--warning">Invited</span></td>
+          <td class="num">28 Jun 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Filtered-empty is a DISTINCT state from never-had-data -->
+  <template id="empty-filtered">
+    <div class="empty">
+      <p class="empty__title">No member matches these filters</p>
+      <p class="empty__help">Three filters are narrowing this register. Clear them to see all 248 members.</p>
+      <button class="btn btn--outline" type="button">Clear filters</button>
+    </div>
+  </template>
+</main>
+</body>
+</html>
